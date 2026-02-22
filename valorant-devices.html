@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VALORANT ガチおすすめデバイス 2025 | FRAGLAB</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #FF4655;
+    --dark: #0f0f0f;
+    --darker: #080808;
+    --card: #141414;
+    --border: #222;
+    --text: #e8e8e8;
+    --muted: #888;
+    --accent: #fff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--darker);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: relative;
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .logo span { color: var(--red); }
+  .tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    padding: 100px 40px 80px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: 'DEVICE';
+    position: absolute;
+    top: -10px;
+    right: -20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(80px, 18vw, 220px);
+    color: rgba(255,70,85,0.04);
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--red);
+  }
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(42px, 8vw, 90px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--accent);
+    max-width: 760px;
+    margin-bottom: 30px;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 40px;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-intro {
+    max-width: 600px;
+    font-size: 1rem;
+    color: #aaa;
+    line-height: 1.8;
+    border-left: 3px solid var(--red);
+    padding-left: 20px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--border) 60%);
+    margin: 0 40px;
+  }
+
+  /* ─── SECTION ─── */
+  section {
+    padding: 72px 40px;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, 5vw, 52px);
+    text-transform: uppercase;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .section-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+
+  /* ─── DEVICE CARD ─── */
+  .device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+  }
+  .device-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .device-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--red);
+    transition: height 0.3s ease;
+  }
+  .device-card:hover::after { height: 100%; }
+  .device-card:hover { border-color: #333; transform: translateY(-2px); }
+  .device-card.top-pick::before {
+    content: 'TOP PICK';
+    position: absolute;
+    top: 16px; right: -28px;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    padding: 4px 40px;
+    transform: rotate(45deg);
+  }
+  .card-category {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .card-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--accent);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .card-maker {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .card-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .card-price small {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .card-desc {
+    font-size: 0.85rem;
+    color: #999;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .specs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 8px;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { color: var(--muted); }
+  .spec-val { color: var(--text); font-weight: 400; }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 16px;
+  }
+  .star { color: var(--red); font-size: 0.9rem; }
+  .star.empty { color: #333; }
+  .rating-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+
+  /* ─── PRO SECTION ─── */
+  .pro-banner {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    padding: 32px 40px;
+    margin: 48px 0 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+  }
+  .pro-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .pro-text { font-size: 0.9rem; color: #999; max-width: 500px; }
+  .pro-stat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    text-align: right;
+  }
+  .pro-stat small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+  }
+
+  /* ─── ADVICE BOX ─── */
+  .advice {
+    background: #0d0d0d;
+    border: 1px solid var(--border);
+    padding: 40px;
+    margin-top: 48px;
+  }
+  .advice-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .advice-title::before {
+    content: '//';
+    color: var(--red);
+  }
+  .advice p {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 12px;
+    padding-left: 16px;
+    border-left: 2px solid #222;
+  }
+  .advice p:last-child { margin-bottom: 0; }
+  .advice strong { color: var(--text); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.05s; }
+  h1 { animation-delay: 0.15s; }
+  .hero-meta { animation-delay: 0.25s; }
+  .hero-intro { animation-delay: 0.35s; }
+
+  @media (max-width: 680px) {
+    header, section, .divider { padding-left: 20px; padding-right: 20px; }
+    .hero { padding: 60px 20px 50px; }
+    .device-grid { grid-template-columns: 1fr; }
+    .pro-banner { grid-template-columns: 1fr; }
+    .pro-stat { text-align: left; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">FRAG<span>LAB</span></div>
+  <div class="tag">DEVICE GUIDE 2025</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">VALORANT SPECIAL</div>
+  <h1>ガチで使える<br><em>最強デバイス</em><br>完全ガイド</h1>
+  <div class="hero-meta">
+    <span>📅 2025年版</span>
+    <span>⏱ 読了目安：8分</span>
+    <span>🎯 対象：全ランク帯</span>
+  </div>
+  <p class="hero-intro">
+    プロシーンの使用データと実際のゲームプレイ検証をもとに、VALORANTで本当に差がつくデバイスだけを厳選。マウス・モニター・ヘッドセット・キーボード・マウスパッドの5カテゴリで、予算別におすすめを解説します。
+  </p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── MOUSE ─── -->
+<section>
+  <div class="section-header">
+    <div>
+      <div class="section-label">01 / Mouse</div>
+      <h2>マウス</h2>
+    </div>
+    <div class="section-num">01</div>
+  </div>
+
+  <div class="device-grid">
+
+    <div class="device-card top-pick">
+      <div class="card-category">ハイエンド</div>
+      <div class="card-name">Viper V3 Pro</div>
+      <div class="card-maker">Razer</div>
+      <div class="card-price">¥16,980 <small>（税込）</small></div>
+      <p class="card-desc">
+        VALORANTプロ使用率No.1クラス。PMW3950センサーの精度は業界トップ。軽量58gボディで長時間のランク戦でも疲れにくい。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">センサー</span><span class="spec-val">Focus Pro 35K / PMW3950</span></div>
+        <div class="spec-row"><span class="spec-key">重量</span><span class="spec-val">58g</span></div>
+        <div class="spec-row"><span class="spec-key">ポーリングレート</span><span class="spec-val">4000Hz対応</span></div>
+        <div class="spec-row"><span class="spec-key">形状</span><span class="spec-val">右手対称</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">5.0 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="card-category">コスパ最強</div>
+      <div class="card-name">G Pro X Superlight 2</div>
+      <div class="card-maker">Logicool</div>
+      <div class="card-price">¥14,850 <small>（税込）</small></div>
+      <p class="card-desc">
+        HERO 2センサーはズレなし・迷いなし。60gを切る軽量ボディと安定したHERO25Kセンサーで、FPS初心者からRadiant帯まで幅広く対応。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">センサー</span><span class="spec-val">HERO 25K</span></div>
+        <div class="spec-row"><span class="spec-key">重量</span><span class="spec-val">60g</span></div>
+        <div class="spec-row"><span class="spec-key">ポーリングレート</span><span class="spec-val">2000Hz</span></div>
+        <div class="spec-row"><span class="spec-key">形状</span><span class="spec-val">右手対称</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">4.9 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="card-category">バジェット</div>
+      <div class="card-name">DeathAdder V3 HyperSpeed</div>
+      <div class="card-maker">Razer</div>
+      <div class="card-price">¥7,480 <small>（税込）</small></div>
+      <p class="card-desc">
+        1万円以下でワイヤレス体験を。Focus Pro 26Kセンサーを搭載しつつ価格を抑えた、入門層に最もおすすめの一台。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">センサー</span><span class="spec-val">Focus Pro 26K</span></div>
+        <div class="spec-row"><span class="spec-key">重量</span><span class="spec-val">77g</span></div>
+        <div class="spec-row"><span class="spec-key">ポーリングレート</span><span class="spec-val">1000Hz</span></div>
+        <div class="spec-row"><span class="spec-key">形状</span><span class="spec-val">右手エルゴ</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+        <span class="rating-num">4.4 / 5.0</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="advice">
+    <div class="advice-title">マウス選びのポイント</div>
+    <p><strong>DPIは400〜800が基本。</strong> VALORANTのプロプレイヤーの大半は低DPIを採用しています。センサー性能よりも自分の握り方（つかみ持ち・かぶせ持ち）に合った形状を優先しましょう。</p>
+    <p><strong>有線 vs ワイヤレス。</strong> 現代のワイヤレスマウスは遅延が実質ゼロ。ケーブルのひっかかりが気になる人はワイヤレスへの移行を強くおすすめします。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── MONITOR ─── -->
+<section>
+  <div class="section-header">
+    <div>
+      <div class="section-label">02 / Monitor</div>
+      <h2>モニター</h2>
+    </div>
+    <div class="section-num">02</div>
+  </div>
+
+  <div class="device-grid">
+
+    <div class="device-card top-pick">
+      <div class="card-category">最強スペック</div>
+      <div class="card-name">AGON AG254FG</div>
+      <div class="card-maker">AOC</div>
+      <div class="card-price">¥79,800 <small>（税込）</small></div>
+      <p class="card-desc">
+        360Hz Fast IPSパネルで、応答速度とカラー品質を両立。VALORANTの繊細な色彩設計が正確に再現され、フラッシュ演出も見やすい。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">解像度</span><span class="spec-val">1920×1080</span></div>
+        <div class="spec-row"><span class="spec-key">リフレッシュレート</span><span class="spec-val">360Hz</span></div>
+        <div class="spec-row"><span class="spec-key">パネル</span><span class="spec-val">Fast IPS</span></div>
+        <div class="spec-row"><span class="spec-key">応答速度</span><span class="spec-val">0.5ms (GtG)</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">5.0 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="card-category">コスパ最強</div>
+      <div class="card-name">VG259QM</div>
+      <div class="card-maker">ASUS</div>
+      <div class="card-price">¥29,800 <small>（税込）</small></div>
+      <p class="card-desc">
+        280Hzで3万円以下。IPS液晶ならではの視野角の広さと応答性を両立。VALORANTをゴールド〜ダイヤ帯で楽しみたい人に最適。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">解像度</span><span class="spec-val">1920×1080</span></div>
+        <div class="spec-row"><span class="spec-key">リフレッシュレート</span><span class="spec-val">280Hz</span></div>
+        <div class="spec-row"><span class="spec-key">パネル</span><span class="spec-val">IPS</span></div>
+        <div class="spec-row"><span class="spec-key">応答速度</span><span class="spec-val">1ms (MPRT)</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">4.8 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="card-category">入門向け</div>
+      <div class="card-name">XL2411K</div>
+      <div class="card-maker">BenQ ZOWIE</div>
+      <div class="card-price">¥19,800 <small>（税込）</small></div>
+      <p class="card-desc">
+        プロゲーマーブランドZOWIEの入門モデル。144Hz TN液晶で応答速度を重視。遅延が少なく、VALORANTの撃ち合いに最適化された設計。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">解像度</span><span class="spec-val">1920×1080</span></div>
+        <div class="spec-row"><span class="spec-key">リフレッシュレート</span><span class="spec-val">144Hz</span></div>
+        <div class="spec-row"><span class="spec-key">パネル</span><span class="spec-val">TN</span></div>
+        <div class="spec-row"><span class="spec-key">応答速度</span><span class="spec-val">1ms (GtG)</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+        <span class="rating-num">4.3 / 5.0</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="pro-banner">
+    <div>
+      <div class="pro-title">📊 プロシーン データ 2025</div>
+      <p class="pro-text">VCT出場プレイヤーの約72%が240Hz以上のモニターを使用。解像度は95%以上がFHD（1920×1080）を選択 —— フレームレートを最大化するためにあえて低解像度に固定するのが定番戦略です。</p>
+    </div>
+    <div class="pro-stat">72%<small>240Hz以上使用率</small></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── HEADSET ─── -->
+<section>
+  <div class="section-header">
+    <div>
+      <div class="section-label">03 / Headset</div>
+      <h2>ヘッドセット</h2>
+    </div>
+    <div class="section-num">03</div>
+  </div>
+
+  <div class="device-grid">
+
+    <div class="device-card top-pick">
+      <div class="card-category">定番最強</div>
+      <div class="card-name">ARCTIS Nova Pro Wireless</div>
+      <div class="card-maker">SteelSeries</div>
+      <div class="card-price">¥39,800 <small>（税込）</small></div>
+      <p class="card-desc">
+        足音定位が別次元。Hi-Fiドライバーと360° サウンドステージで、敵の位置把握精度が劇的に向上。長時間装着でも疲れないフィット感も◎
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">接続</span><span class="spec-val">ワイヤレス（2.4GHz / BT）</span></div>
+        <div class="spec-row"><span class="spec-key">ドライバー</span><span class="spec-val">40mm Hi-Fi</span></div>
+        <div class="spec-row"><span class="spec-key">バッテリー</span><span class="spec-val">22時間（交換式）</span></div>
+        <div class="spec-row"><span class="spec-key">マイク</span><span class="spec-val">ClearCast Gen2</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">5.0 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="card-category">コスパ王</div>
+      <div class="card-name">Cloud III Wireless</div>
+      <div class="card-maker">HyperX</div>
+      <div class="card-price">¥14,980 <small>（税込）</small></div>
+      <p class="card-desc">
+        「とりあえずHyperX Cloud」は正解。1万5千円以下でこのサウンド品質は驚異的。快適な装着感と明瞭なマイクで、デイリーランク戦に最適。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">接続</span><span class="spec-val">ワイヤレス（2.4GHz）</span></div>
+        <div class="spec-row"><span class="spec-key">ドライバー</span><span class="spec-val">53mm</span></div>
+        <div class="spec-row"><span class="spec-key">バッテリー</span><span class="spec-val">最大120時間</span></div>
+        <div class="spec-row"><span class="spec-key">マイク</span><span class="spec-val">双指向性ノイキャン</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">4.8 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="card-category">有線・軽量</div>
+      <div class="card-name">Virtuoso RGB Wireless XT</div>
+      <div class="card-maker">Corsair</div>
+      <div class="card-price">¥18,480 <small>（税込）</small></div>
+      <p class="card-desc">
+        有線・ワイヤレス両対応で汎用性抜群。Slipstream技術で超低遅延ワイヤレス通信を実現。ボイチャの音質が特に優秀。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">接続</span><span class="spec-val">有線 / Slipstream WL</span></div>
+        <div class="spec-row"><span class="spec-key">ドライバー</span><span class="spec-val">50mm</span></div>
+        <div class="spec-row"><span class="spec-key">バッテリー</span><span class="spec-val">20時間</span></div>
+        <div class="spec-row"><span class="spec-key">マイク</span><span class="spec-val">着脱式カーディオイド</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+        <span class="rating-num">4.5 / 5.0</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── KEYBOARD ─── -->
+<section>
+  <div class="section-header">
+    <div>
+      <div class="section-label">04 / Keyboard</div>
+      <h2>キーボード</h2>
+    </div>
+    <div class="section-num">04</div>
+  </div>
+
+  <div class="device-grid">
+
+    <div class="device-card top-pick">
+      <div class="card-category">テンキーレス定番</div>
+      <div class="card-name">Apex Pro TKL Wireless</div>
+      <div class="card-maker">SteelSeries</div>
+      <div class="card-price">¥24,800 <small>（税込）</small></div>
+      <p class="card-desc">
+        調整可能なアクチュエーションポイント（0.1mm〜4.0mm）を持つOmniPoint 2.0スイッチ搭載。アビリティの発動タイミングを最適化できる唯一無二の機能。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">スイッチ</span><span class="spec-val">OmniPoint 2.0 磁気式</span></div>
+        <div class="spec-row"><span class="spec-key">接続</span><span class="spec-val">ワイヤレス 2.4GHz</span></div>
+        <div class="spec-row"><span class="spec-key">サイズ</span><span class="spec-val">テンキーレス（TKL）</span></div>
+        <div class="spec-row"><span class="spec-key">ポーリングレート</span><span class="spec-val">1000Hz</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">4.9 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="card-category">赤軸王道</div>
+      <div class="card-name">G Pro X TKL Rapid</div>
+      <div class="card-maker">Logicool</div>
+      <div class="card-price">¥17,980 <small>（税込）</small></div>
+      <p class="card-desc">
+        GX2赤軸の滑らかなリニアアクション。VALORANTのWASD移動が非常に快適で、RAPID（磁気センサー式）スイッチで誤入力なしの高精度を実現。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">スイッチ</span><span class="spec-val">GX2 Rapid（磁気式）</span></div>
+        <div class="spec-row"><span class="spec-key">接続</span><span class="spec-val">有線</span></div>
+        <div class="spec-row"><span class="spec-key">サイズ</span><span class="spec-val">テンキーレス（TKL）</span></div>
+        <div class="spec-row"><span class="spec-key">ポーリングレート</span><span class="spec-val">8000Hz</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">4.8 / 5.0</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="advice">
+    <div class="advice-title">キーボード選びのポイント</div>
+    <p><strong>テンキーレス（TKL）を選ぶべき理由。</strong> マウスのスペース（スペース）が大きく確保でき、ローセンシプレイヤーほど恩恵が大きい。フルサイズはVALORANTに不向き。</p>
+    <p><strong>磁気センサースイッチ（ホールエフェクト）が2025年の主流。</strong> 従来の物理接点と違い、経年劣化がなく誤入力が起きにくい。予算が許すなら最優先で選ぶべき技術です。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── MOUSEPAD ─── -->
+<section>
+  <div class="section-header">
+    <div>
+      <div class="section-label">05 / Mousepad</div>
+      <h2>マウスパッド</h2>
+    </div>
+    <div class="section-num">05</div>
+  </div>
+
+  <div class="device-grid">
+
+    <div class="device-card top-pick">
+      <div class="card-category">ソフト・滑らか</div>
+      <div class="card-name">Artisan HIEN MID XL</div>
+      <div class="card-maker">ARTISAN（日本製）</div>
+      <div class="card-price">¥6,600 <small>（税込）</small></div>
+      <p class="card-desc">
+        国産マウスパッドの最高峰。独自テクスチャーがセンサー精度を最大限に引き出し、振り向き操作が異常に安定する。プロ使用率も高い。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">サイズ</span><span class="spec-val">490×420×4mm (XL)</span></div>
+        <div class="spec-row"><span class="spec-key">素材</span><span class="spec-val">布製（特殊テクスチャー）</span></div>
+        <div class="spec-row"><span class="spec-key">タイプ</span><span class="spec-val">ソフト・中速</span></div>
+        <div class="spec-row"><span class="spec-key">原産国</span><span class="spec-val">日本</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">5.0 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="card-category">人気定番</div>
+      <div class="card-name">QcK Edge XXL</div>
+      <div class="card-maker">SteelSeries</div>
+      <div class="card-price">¥4,980 <small>（税込）</small></div>
+      <p class="card-desc">
+        最も使われているマウスパッドのひとつ。どんなマウスにも相性がよく、コントロール系パッドの中では圧倒的なコスパ。初心者に迷わずおすすめ。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">サイズ</span><span class="spec-val">900×300×3mm (XXL)</span></div>
+        <div class="spec-row"><span class="spec-key">素材</span><span class="spec-val">布製</span></div>
+        <div class="spec-row"><span class="spec-key">タイプ</span><span class="spec-val">ソフト・コントロール</span></div>
+        <div class="spec-row"><span class="spec-key">原産国</span><span class="spec-val">—</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="rating-num">4.7 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="card-category">ハード系</div>
+      <div class="card-name">Strider Chroma XL</div>
+      <div class="card-maker">Razer</div>
+      <div class="card-price">¥5,480 <small>（税込）</small></div>
+      <p class="card-desc">
+        ハイブリッド素材で速い滑りとRGB。スピード系プレイヤー（ハイセンシ）に特におすすめ。汚れにくく手入れが楽な点も高評価。
+      </p>
+      <div class="specs">
+        <div class="spec-row"><span class="spec-key">サイズ</span><span class="spec-val">940×410×3mm (XL)</span></div>
+        <div class="spec-row"><span class="spec-key">素材</span><span class="spec-val">ハイブリッド（布＋PC）</span></div>
+        <div class="spec-row"><span class="spec-key">タイプ</span><span class="spec-val">ハード・スピード</span></div>
+        <div class="spec-row"><span class="spec-key">RGB</span><span class="spec-val">あり（Chroma対応）</span></div>
+      </div>
+      <div class="rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+        <span class="rating-num">4.4 / 5.0</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SUMMARY ─── -->
+<section>
+  <div class="section-header">
+    <div>
+      <div class="section-label">まとめ</div>
+      <h2>予算別 推奨構成</h2>
+    </div>
+  </div>
+
+  <div class="device-grid">
+    <div class="device-card">
+      <div class="card-category">BUDGET BUILD</div>
+      <div class="card-name">〜¥50,000</div>
+      <div class="card-maker">入門者・カジュアル向け</div>
+      <div style="margin-top: 16px;">
+        <div class="spec-row"><span class="spec-key">マウス</span><span class="spec-val">DeathAdder V3 HyperSpeed</span></div>
+        <div class="spec-row"><span class="spec-key">モニター</span><span class="spec-val">XL2411K（144Hz）</span></div>
+        <div class="spec-row"><span class="spec-key">ヘッドセット</span><span class="spec-val">Cloud III Wireless</span></div>
+        <div class="spec-row"><span class="spec-key">キーボード</span><span class="spec-val">G Pro X TKL Rapid</span></div>
+        <div class="spec-row"><span class="spec-key">マウスパッド</span><span class="spec-val">QcK Edge XXL</span></div>
+      </div>
+    </div>
+    <div class="device-card">
+      <div class="card-category">MID BUILD</div>
+      <div class="card-name">〜¥100,000</div>
+      <div class="card-maker">ランク勢・ゴールド〜ダイヤ向け</div>
+      <div style="margin-top: 16px;">
+        <div class="spec-row"><span class="spec-key">マウス</span><span class="spec-val">G Pro X Superlight 2</span></div>
+        <div class="spec-row"><span class="spec-key">モニター</span><span class="spec-val">VG259QM（280Hz）</span></div>
+        <div class="spec-row"><span class="spec-key">ヘッドセット</span><span class="spec-val">Cloud III Wireless</span></div>
+        <div class="spec-row"><span class="spec-key">キーボード</span><span class="spec-val">Apex Pro TKL Wireless</span></div>
+        <div class="spec-row"><span class="spec-key">マウスパッド</span><span class="spec-val">Artisan HIEN MID XL</span></div>
+      </div>
+    </div>
+    <div class="device-card top-pick">
+      <div class="card-category">PRO BUILD</div>
+      <div class="card-name">¥150,000+</div>
+      <div class="card-maker">イモータル〜Radiant・真剣勢向け</div>
+      <div style="margin-top: 16px;">
+        <div class="spec-row"><span class="spec-key">マウス</span><span class="spec-val">Viper V3 Pro</span></div>
+        <div class="spec-row"><span class="spec-key">モニター</span><span class="spec-val">AGON AG254FG（360Hz）</span></div>
+        <div class="spec-row"><span class="spec-key">ヘッドセット</span><span class="spec-val">ARCTIS Nova Pro Wireless</span></div>
+        <div class="spec-row"><span class="spec-key">キーボード</span><span class="spec-val">Apex Pro TKL Wireless</span></div>
+        <div class="spec-row"><span class="spec-key">マウスパッド</span><span class="spec-val">Artisan HIEN MID XL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 FRAGLAB — VALORANT Device Guide</div>
+  <div>価格は執筆時点の参考価格です。実際の販売価格は各ショップでご確認ください。</div>
+</footer>
+
+</body>
+</html>
